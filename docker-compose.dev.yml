@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: markai-signage-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: markai
+      POSTGRES_PASSWORD: markai
+      POSTGRES_DB: markai_signage
+    volumes:
+      - markai_signage_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U markai -d markai_signage"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - markai-net
+
+volumes:
+  markai_signage_pgdata:
+
+networks:
+  markai-net:
+    driver: bridge
